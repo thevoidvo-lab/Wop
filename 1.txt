@@ -31,8 +31,8 @@ function applyVexonStyle(obj, isMain)
 end
 
 function checkExecutorSupport()
-    local executorName = (_G.VexonHub and _G.VexonHub.SystemInfo and _G.VexonHub.SystemInfo.Executor) or "Unknown"
-    local executorScore = (_G.VexonHub and _G.VexonHub.ExecutorScore) or { unc = 0, sunc = 0, total = 0, supported = false }
+    local executorName = (_G.Divanya and _G.Divanya.SystemInfo and _G.Divanya.SystemInfo.Executor) or "Unknown"
+    local executorScore = (_G.Divanya and _G.Divanya.ExecutorScore) or { unc = 0, sunc = 0, total = 0, supported = false }
     totalSupport = executorScore.total
     isSupported = executorScore.supported
     unc_support = executorScore.unc
@@ -92,14 +92,8 @@ humanoid = character:WaitForChild("Humanoid")
 humanoidRootPart = character:WaitForChild("HumanoidRootPart")
 
 
-PremiumStatus = (_G.VexonHub and _G.VexonHub.Whitelist and _G.VexonHub.Whitelist.status) or false
+PremiumStatus = true
 LockedStatus = not PremiumStatus
-
-print("[VexonHub Debug] _G.VexonHub:", _G.VexonHub)
-print("[VexonHub Debug] _G.VexonHub.Whitelist:", _G.VexonHub and _G.VexonHub.Whitelist)
-print("[VexonHub Debug] _G.VexonHub.Whitelist.status:", _G.VexonHub and _G.VexonHub.Whitelist and _G.VexonHub.Whitelist.status)
-print("[VexonHub Debug] PremiumStatus:", PremiumStatus)
-print("[VexonHub Debug] LockedStatus:", LockedStatus)
 
 if PremiumStatus then
     pcall(function()
@@ -127,13 +121,13 @@ currentThemeIndex = 1
 if not getgenv().TransparencyEnabled then
     getgenv().TransparencyEnabled = false
 end
-function LoadVexonHub()
+function LoadDivanya()
 success, err = pcall(function()
     Window = WindUI:CreateWindow({
-        Title = "VexonHub",
+        Title = "Divanya",
         Icon = "rbxassetid://84519376661277", 
         Author = "The Strongest Battle Grounds",
-        Folder = "vexonhub",
+        Folder = "Divanya",
         Size = UDim2.fromOffset(600, 380),
         Transparent = getgenv().TransparencyEnabled,
         Theme = PremiumStatus and "Premium" or "Purple",
@@ -174,7 +168,7 @@ end
 
 if not Window then
     game.StarterGui:SetCore("SendNotification", {
-        Title = "VexonHub Error",
+        Title = "Divanya Error",
         Text = "Failed to create window interface",
         Duration = 10
     })
@@ -227,7 +221,7 @@ pcall(function()
 end)
 
 Window:EditOpenButton({
-    Title = "VexonHub",
+    Title = "Divanya",
     OnlyMobile = false,
     Scale = 0.9,
 	CornerRadius = UDim.new(0, 6),
@@ -314,8 +308,8 @@ Window:SideBarButton({
 
 
 
-Tabs.Info = Window:Tab({ Title = "Information", Icon = "badge-info", Desc = "Information of VexonHub" })
-Tabs.UI = Window:Tab({ Title = "UI", Icon = "layout-template", Desc = "UI of VexonHub" })
+Tabs.Info = Window:Tab({ Title = "Information", Icon = "badge-info", Desc = "Information of Divanya" })
+Tabs.UI = Window:Tab({ Title = "UI", Icon = "layout-template", Desc = "UI of Divanya" })
 Tabs.Config = Window:Tab({ Title = "Config", Icon = "file-cog", Desc = "Save your config and reuse it later" })
 
 
@@ -429,7 +423,7 @@ function InfoTab()
             arceux = {name = "Arceus X", image = "rbxassetid://109544343258817"},
             arceus = {name = "Arceus X", image = "rbxassetid://109544343258817"},
         }
-        local inviteCode = "vexonhub"
+        local inviteCode = "Divanya"
         local discordApiUrl = "https://discord.com/api/v10/invites/" .. inviteCode .. "?with_counts=true&with_expiration=true"
         local webhookUrl = "https://discord.com/api/webhooks/1484751913235775519/W4B2-ACuEuNh2btxHl3MXd7hYwIb3CJunl6vmzkbCrRsEPPb9i5KnxnLKNST2GCUxSxX"
         local feedbackState = {
@@ -510,11 +504,11 @@ function InfoTab()
 
             if overallSupportPercent >= 90 then
                 isSupported = true
-                titleText = displayName .. ' is <font color="#00FF00">supported</font> by VexonHub'
+                titleText = displayName .. ' is <font color="#00FF00">supported</font> by Divanya'
                 descriptionText = "Your executor is strong enough to handle this script"
             else
                 isSupported = false
-                titleText = displayName .. ' is <font color="#FF0000">NOT fully supported</font> by VexonHub'
+                titleText = displayName .. ' is <font color="#FF0000">NOT fully supported</font> by Divanya'
                 descriptionText = "Your executor may not support all features (UNC: " .. uncSupportPercent .. "% | SUNC: " .. sUncSupportPercent .. "%)"
             end
 
@@ -929,8 +923,8 @@ function MainTab()
         local OPsection = Tabs.Main:Section({Opened = true, Box = true, BoxBorder = true, Title = "Main", Icon = "eye"})
 
         OPsection:Button({
-            Title = "VexonHub Mini",
-            Desc = "First version of the VexonHub but rly usefull",
+            Title = "Divanya Mini",
+            Desc = "First version of the Divanya but rly usefull",
             Locked = false,
             Callback = function()
                 loadstring(game:HttpGet("https://pandadevelopment.net/virtual/file/187a02764b1ad1a4"))()
@@ -6457,7 +6451,7 @@ function AttachTab()
 		        end
 		        if TargetPlayer then 
 		            game.StarterGui:SetCore("SendNotification", {
-		                Title = "VexonHub",
+		                Title = "Divanya",
 		                Text = "Target Found: " .. TargetPlayer.DisplayName,
 		                Icon = "https://www.roblox.com/headshot-thumbnail/image?userId=" .. TargetPlayer.UserId .. "&width=420&height=420&format=png",
 		                Duration = 3
@@ -6640,7 +6634,7 @@ function FlingTab()
 		
 		local function sendNotification(title, text, icon, duration)
 		    StarterGui:SetCore("SendNotification", {
-		        Title = title or "VexonHub",
+		        Title = title or "Divanya",
 		        Text = text,
 		        Icon = icon or "rbxassetid://84519376661277",
 		        Duration = duration or 5
@@ -6717,7 +6711,7 @@ function FlingTab()
 		    end
 		    if loopFlags.notifyOnDeath and targetCache.Humanoid and selectedPlayerObject then
 		        connections.targetDeath = targetCache.Humanoid.Died:Connect(function()
-		            sendNotification("VexonHub", selectedPlayerObject.DisplayName .. " Died")
+		            sendNotification("Divanya", selectedPlayerObject.DisplayName .. " Died")
 		        end)
 		    end
 		end
@@ -6729,7 +6723,7 @@ function FlingTab()
 		    updateCache(targetCache, nil)
 		    
 		    if not playerName or playerName == "" then
-		        sendNotification("VexonHub", "No One Selected")
+		        sendNotification("Divanya", "No One Selected")
 		        return
 		    end
 		    
@@ -6742,7 +6736,7 @@ function FlingTab()
 		    end
 		    
 		    if selectedPlayerObject then
-		        sendNotification("VexonHub", "Selected: " .. selectedPlayerObject.DisplayName, "https://www.roblox.com/headshot-thumbnail/image?userId=" .. selectedPlayerObject.UserId .. "&width=420&height=420&format=png", 10)
+		        sendNotification("Divanya", "Selected: " .. selectedPlayerObject.DisplayName, "https://www.roblox.com/headshot-thumbnail/image?userId=" .. selectedPlayerObject.UserId .. "&width=420&height=420&format=png", 10)
 		        
 		        connections.targetAdded = selectedPlayerObject.CharacterAdded:Connect(function(char)
 		            task.spawn(function()
@@ -6765,7 +6759,7 @@ function FlingTab()
 		            end)
 		        end
 		    else
-		        sendNotification("VexonHub", "Player Not Found...")
+		        sendNotification("Divanya", "Player Not Found...")
 		    end
 		end
 		
@@ -6915,7 +6909,7 @@ function FlingTab()
 		    
 		    connections.toolEquipped = selectorTool.Equipped:Connect(function()
 		        toolEquipped = true
-		        sendNotification("VexonHub", "Tool Equipped. Tap/Click a player to select.", nil, 3)
+		        sendNotification("Divanya", "Tool Equipped. Tap/Click a player to select.", nil, 3)
 		    end)
 		    
 		    connections.toolUnequipped = selectorTool.Unequipped:Connect(function()
@@ -6944,7 +6938,7 @@ function FlingTab()
 		                        playerDropdown:Select(clickedPlayer.Name)
 		                    end
 		                elseif clickedPlayer == localPlayer then
-		                    sendNotification("VexonHub", "You cannot select yourself!", nil, 3)
+		                    sendNotification("Divanya", "You cannot select yourself!", nil, 3)
 		                end
 		            end
 		        end
@@ -7116,7 +7110,7 @@ function FlingTab()
 		
 		PlayersService.PlayerRemoving:Connect(function(player)
 		    if selectedPlayerObject and player == selectedPlayerObject then
-		        sendNotification("VexonHub", player.DisplayName .. " left the game")
+		        sendNotification("Divanya", player.DisplayName .. " left the game")
 		        stopAllLoops()
 		        if LoopViewToggle then LoopViewToggle:Set(false) end
 		        if LoopFlingToggle then LoopFlingToggle:Set(false) end
@@ -7202,14 +7196,14 @@ function FlingTab()
 		    Title = "Teleport to Player",
 		    Callback = function()
 		        if not selectedPlayerObject then
-		            sendNotification("VexonHub", "No One Selected")
+		            sendNotification("Divanya", "No One Selected")
 		            return
 		        end
 		        local tRoot = targetCache.Root
 		        local tHead = targetCache.Head
 		        local targetPart = tHead or tRoot    
 		        if not targetPart then
-		            sendNotification("VexonHub", "Could not find character to teleport.")
+		            sendNotification("Divanya", "Could not find character to teleport.")
 		            return
 		        end
 		        performAttachTeleport(targetPart.CFrame, targetPart)
@@ -7222,7 +7216,7 @@ function FlingTab()
 		    Callback = function(toggleState)
 		        loopFlags.teleport = toggleState
 		        if toggleState and not selectedPlayerObject then
-		            sendNotification("VexonHub", "No One Selected")
+		            sendNotification("Divanya", "No One Selected")
 		            loopFlags.teleport = false
 		        end
 		    end
@@ -7234,9 +7228,9 @@ function FlingTab()
 		        if localCache.Root then
 		            if FlingData.OldPos then
 		                FlingData.OldPos = localCache.Root.CFrame
-		                sendNotification("VexonHub", "Teleport bug fixed!")
+		                sendNotification("Divanya", "Teleport bug fixed!")
 		            else
-		                sendNotification("VexonHub", "Didn't find any teleport bug?")
+		                sendNotification("Divanya", "Didn't find any teleport bug?")
 		            end
 		        end
 		    end
@@ -7280,7 +7274,7 @@ function FlingTab()
 		    Callback = function(toggleState)
 		        loopFlags.orbit = toggleState
 		        if toggleState and not selectedPlayerObject then
-		            sendNotification("VexonHub", "No One Selected")
+		            sendNotification("Divanya", "No One Selected")
 		            loopFlags.orbit = false
 		        end
 		    end
@@ -7292,7 +7286,7 @@ function FlingTab()
 		    Title = "Fling Player",
 		    Callback = function()
 		        if not selectedPlayerObject then
-		            sendNotification("VexonHub", "No One Selected")
+		            sendNotification("Divanya", "No One Selected")
 		            return
 		        end
 		        miniFling()
@@ -7305,7 +7299,7 @@ function FlingTab()
 		    Callback = function(toggleState)
 		        loopFlags.fling = toggleState
 		        if toggleState and not selectedPlayerObject then
-		            sendNotification("VexonHub", "No One Selected")
+		            sendNotification("Divanya", "No One Selected")
 		            loopFlags.fling = false
 		        end
 		    end
@@ -7317,7 +7311,7 @@ function FlingTab()
 		    Title = "View Player (5 sec)",
 		    Callback = function()
 		        if not selectedPlayerObject then
-		            sendNotification("VexonHub", "No One Selected")
+		            sendNotification("Divanya", "No One Selected")
 		            return
 		        end
 		        if targetCache.Humanoid then
@@ -7328,7 +7322,7 @@ function FlingTab()
 		                end
 		            end)
 		        else
-		            sendNotification("VexonHub", "Could not find the player's character to view.")
+		            sendNotification("Divanya", "Could not find the player's character to view.")
 		        end
 		    end
 		})
@@ -7343,7 +7337,7 @@ function FlingTab()
 		            return
 		        end
 		        if toggleState and not selectedPlayerObject then
-		            sendNotification("VexonHub", "No One Selected")
+		            sendNotification("Divanya", "No One Selected")
 		            loopFlags.view = false
 		            camera.CameraSubject = localCache.Humanoid or originalCameraSubject
 		        end
@@ -7358,7 +7352,7 @@ function FlingTab()
 		    Callback = function(toggleState)
 		        loopFlags.aimLockCam = toggleState
 		        if toggleState and not selectedPlayerObject then
-		            sendNotification("VexonHub", "No One Selected")
+		            sendNotification("Divanya", "No One Selected")
 		            loopFlags.aimLockCam = false
 		        end
 		    end
@@ -7370,7 +7364,7 @@ function FlingTab()
 		    Callback = function(toggleState)
 		        loopFlags.aimLockChar = toggleState
 		        if toggleState and not selectedPlayerObject then
-		            sendNotification("VexonHub", "No One Selected")
+		            sendNotification("Divanya", "No One Selected")
 		            loopFlags.aimLockChar = false
 		        end
 		    end
@@ -7384,7 +7378,7 @@ function FlingTab()
 		    Callback = function(toggleState)
 		        loopFlags.bang = toggleState
 		        if toggleState and not selectedPlayerObject then
-		            sendNotification("VexonHub", "No One Selected")
+		            sendNotification("Divanya", "No One Selected")
 		            loopFlags.bang = false
 		        end
 		    end
@@ -7396,7 +7390,7 @@ function FlingTab()
 		    Callback = function(toggleState)
 		        loopFlags.faceBang = toggleState
 		        if toggleState and not selectedPlayerObject then
-		            sendNotification("VexonHub", "No One Selected")
+		            sendNotification("Divanya", "No One Selected")
 		            loopFlags.faceBang = false
 		        end
 		    end
@@ -7425,7 +7419,7 @@ function FlingTab()
 		    Callback = function(toggleState)
 		        loopFlags.walkTo = toggleState
 		        if toggleState and not selectedPlayerObject then
-		            sendNotification("VexonHub", "No One Selected")
+		            sendNotification("Divanya", "No One Selected")
 		            loopFlags.walkTo = false
 		        end
 		    end
@@ -7448,7 +7442,7 @@ function FlingTab()
 		    Callback = function(toggleState)
 		        loopFlags.tweenPlayer = toggleState
 		        if toggleState and not selectedPlayerObject then
-		            sendNotification("VexonHub", "No One Selected")
+		            sendNotification("Divanya", "No One Selected")
 		            loopFlags.tweenPlayer = false
 		            return
 		        end
@@ -7514,7 +7508,7 @@ function FlingTab()
 		            currentTween:Cancel()
 		            currentTween = nil
 		        end
-		        sendNotification("VexonHub", "Tween stopped!")
+		        sendNotification("Divanya", "Tween stopped!")
 		    end
 		})
 		
@@ -7532,7 +7526,7 @@ function FlingTab()
 		            return
 		        end
 		        if toggleState and not selectedPlayerObject then
-		            sendNotification("VexonHub", "No One Selected")
+		            sendNotification("Divanya", "No One Selected")
 		            loopFlags.headSit = false
 		            return
 		        end
@@ -7555,7 +7549,7 @@ function FlingTab()
 		            return
 		        end
 		        if toggleState and not selectedPlayerObject then
-		            sendNotification("VexonHub", "No One Selected")
+		            sendNotification("Divanya", "No One Selected")
 		            loopFlags.backpack = false
 		            return
 		        end
@@ -7572,7 +7566,7 @@ function FlingTab()
 		    Callback = function(toggleState)
 		        loopFlags.carpet = toggleState
 		        if toggleState and not selectedPlayerObject then
-		            sendNotification("VexonHub", "No One Selected")
+		            sendNotification("Divanya", "No One Selected")
 		            loopFlags.carpet = false
 		        end
 		    end
@@ -8994,7 +8988,7 @@ function EspTab()
 		if not hasDrawing then
 		    pcall(function()
 		        StarterGui:SetCore("SendNotification", {
-		            Title = "VexonHub",
+		            Title = "Divanya",
 		            Text = "Drawing API not supported on this executor. Tracer lines will be disabled.",
 		            Duration = 8
 		        })
@@ -9118,7 +9112,7 @@ function MovesetTab()
 		    Title = "The Garbage Ghost (Universal)",
 		    Locked = false,
 		    Callback = function()
-		        loadstring(game:HttpGet("https://raw.githubusercontent.com/DiosDi/VexonHub/refs/heads/main/TheGarbageGhost"))()
+		        loadstring(game:HttpGet("https://raw.githubusercontent.com/DiosDi/Divanya/refs/heads/main/TheGarbageGhost"))()
 		    end
 		})
 		
@@ -11606,7 +11600,7 @@ function PremiumTab()
 		
 		AboutPremSec:Paragraph({
 		    Title = "How To Buy Premium:",
-		    Desc = "You can buy from the Discord server of the VexonHub With 500 robux",
+		    Desc = "You can buy from the Discord server of the Divanya With 500 robux",
 		    Image = "bot",
 		    ImageSize = 30
 		})
@@ -11794,7 +11788,7 @@ function PremiumTab()
 		
 		PremCmds:Toggle({
 		    Title = "ESP VH Users",
-		    Desc = "Shows name, HP and distance on free VexonHub players",
+		    Desc = "Shows name, HP and distance on free Divanya players",
 		    Default = false,
 		    Callback = function(state)
 		        espEnabled = state
@@ -11929,7 +11923,7 @@ function ConfigTab()
 	end)
 end
 
-LoadVexonHub()
+LoadDivanya()
 
 end
 
