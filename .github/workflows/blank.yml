@@ -27,11 +27,16 @@ jobs:
           submodules: recursive
 
       - name: Setup Android SDK/NDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
         with:
           api-level: 28
           ndk-version: 28.2.13676358
           cmake-version: 3.22.1
+          command-line-tools-version: 11076708
+
+      - name: Accept SDK licenses
+        run: |
+          $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses
 
       - name: Install dependencies
         run: |
