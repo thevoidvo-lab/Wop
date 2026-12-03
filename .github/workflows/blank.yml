@@ -59,6 +59,10 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-build-
 
+      - name: Clean build dirs
+        run: |
+          rm -rf build-config build-${{ matrix.abi }}
+
       - name: Generate config
         run: |
           cmake -S . -B build-config -G Ninja
