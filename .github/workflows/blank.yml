@@ -26,6 +26,12 @@ jobs:
         with:
           submodules: recursive
 
+      - name: Unzip source code
+        run: |
+          unzip levumod.zip -d extracted_src
+          mv extracted_src/levumod/* .
+          rm -rf extracted_src levumod.zip
+
       - name: Setup Android SDK/NDK
         uses: android-actions/setup-android@v4
         with:
@@ -41,7 +47,7 @@ jobs:
       - name: Install dependencies
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq ninja-build libssl-dev unzip
+          sudo apt-get install -y -qq ninja-build libssl-dev unzip jq
 
       - name: Cache Gradle/CMake
         uses: actions/cache@v4
@@ -73,12 +79,10 @@ jobs:
           LEVIPACK=$(ls build-${{ matrix.abi }}/sky_lyrics-*.levipack)
           echo "Verifying: $LEVIPACK"
           unzip -l "$LEVIPACK"
-          # Extract to temp dir for validation
           TMPDIR=$(mktemp -d)
           unzip -q "$LEVIPACK" -d "$TMPDIR"
           echo "Extracted contents:"
           find "$TMPDIR" -type f | sort
-          # Verify required files exist
           MOD_ID="sky_lyrics"
           if [[ ! -f "$TMPDIR/$MOD_ID/manifest.json" ]]; then
             echo "ERROR: manifest.json missing!"
@@ -97,10 +101,8 @@ jobs:
             exit 1
           fi
           echo "✓ All required files present"
-          # Show manifest
           echo "Manifest:"
           cat "$TMPDIR/$MOD_ID/manifest.json" | jq .
-          # Cleanup
           rm -rf "$TMPDIR"
 
       - name: Upload artifact
