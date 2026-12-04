@@ -12,7 +12,7 @@ set(MOD_NAME "SkyLyrics" CACHE STRING "LeviLauncher mod display name")
 set(MOD_AUTHOR "YourName" CACHE STRING "LeviLauncher mod author")
 set(MOD_VERSION "0.1.0" CACHE STRING "LeviLauncher mod version")
 set(MOD_LIBRARY_NAME "sky_lyrics" CACHE STRING "Native library name without lib prefix or .so suffix")
-set(MOD_MINECRAFT_VERSIONS "[\"1.21.*\"]" CACHE STRING "Raw JSON array for manifest minecraft_versions")
+set(MOD_MINECRAFT_VERSIONS "[]" CACHE STRING "Raw JSON array for manifest minecraft_versions")
 set(MOD_ICON "icon.png" CACHE STRING "Optional package-relative icon path")
 
 include(FetchContent)
