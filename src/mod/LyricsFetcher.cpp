@@ -4,8 +4,6 @@
 #include <algorithm>
 #include <sstream>
 #include <cctype>
-#include <unicode/utypes.h>
-#include <unicode/uchardet.h>
 
 namespace sky_lyrics {
 
