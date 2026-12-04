@@ -25,7 +25,8 @@
     "show_background": true,
     "background_padding": 8.0,
     "scroll_animation": true,
-    "scroll_speed": 0.3
+    "scroll_speed": 0.3,
+    "render_3d": false
   },
   "last_track_id": "",
   "last_update": 0,

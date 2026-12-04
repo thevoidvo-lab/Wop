@@ -41,9 +41,6 @@ bool SkyLyricsMod::load() {
     }
     mConfig = mConfigFile->value();
 
-    jni_media_session_ = std::make_unique<JniMediaSession>(nullptr);
-    // JNI init will be called from Java side via JNI_OnLoad or similar
-
     mFetcher = std::make_unique<LyricsFetcher>();
     mFetcher->setProgressCallback([this](const std::string& msg) {
         getSelf().getLogger().debug("LyricsFetcher: {}", msg);
@@ -66,7 +63,7 @@ bool SkyLyricsMod::enable() {
 
     startBackgroundWorker();
 
-    self.getLogger().info("SkyLyrics enabled");
+    self.getLogger().info("SkyLyrics enabled (3D mode: {})", mConfig.display.render_3d ? "ON" : "OFF");
     return true;
 }
 

@@ -176,6 +176,12 @@
           "description": "Seconds per line transition.",
           "minimum": 0.05,
           "maximum": 2.0
+        },
+        "render_3d": {
+          "type": "boolean",
+          "default": false,
+          "title": "3D Sky Render",
+          "description": "Experimental: render lyrics in 3D world space (sky). May not work on all MCBE versions."
         }
       },
       "title": "Lyrics Display Settings",

@@ -7,7 +7,6 @@
 #include <optional>
 
 #include "mod/Config.h"
-#include "mod/JniMediaSession.h"
 #include "mod/LyricsFetcher.h"
 #include "mod/LyricsOverlay.h"
 
@@ -30,7 +29,7 @@ public:
     bool disable();
     bool unload();
 
-    // Called from JNI when MediaSession track changes
+    // Called from JNI when MediaSession track changes (Java side calls this)
     void onTrackChanged(const char* title, const char* artist, const char* album,
                         int64_t duration_ms, int64_t progress_ms, bool is_playing);
 
@@ -44,7 +43,6 @@ private:
 
     // Components
     std::unique_ptr<pl::config::ConfigFile<ModConfig>> mConfigFile;
-    std::unique_ptr<JniMediaSession> jni_media_session_;
     std::unique_ptr<LyricsFetcher> mFetcher;
     std::unique_ptr<LyricsOverlay> mOverlay;
 

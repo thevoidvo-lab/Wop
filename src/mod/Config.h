@@ -10,17 +10,18 @@ namespace sky_lyrics {
 struct LyricsDisplayConfig {
     bool enabled = true;
     float x_position = 0.5f;
-    float y_position = 0.85f;
-    float scale = 1.0f;
-    int max_lines = 4;
-    int fade_distance = 2;
+    float y_position = 0.15f;      // Default: atas layar (langit)
+    float scale = 1.5f;            // Default: lebih besar untuk langit
+    int max_lines = 6;             // Default: lebih banyak baris
+    int fade_distance = 3;
     uint32_t text_color = 0xFFFFFFFF;
-    uint32_t highlight_color = 0xFFFFFF00;
-    uint32_t background_color = 0x80000000;
+    uint32_t highlight_color = 0x00FFFFFF;  // Cyan/cerlang untuk langit
+    uint32_t background_color = 0x40000000; // Sedikit transparan
     bool show_background = true;
-    float background_padding = 8.0f;
+    float background_padding = 12.0f;
     bool scroll_animation = true;
-    float scroll_speed = 0.3f;
+    float scroll_speed = 0.4f;
+    bool render_3d = false;  // Experimental: render lyrics in 3D world space (sky)
 };
 
 struct ModConfig {
@@ -96,6 +97,8 @@ template <> struct pl::config::Schema<sky_lyrics::LyricsDisplayConfig> {
             return {.title = "Scroll Animation", .description = "Smooth transition between lyric lines."};
         if (name == "scroll_speed")
             return {.title = "Scroll Speed", .description = "Seconds per line transition.", .minimum = 0.05, .maximum = 2.0};
+        if (name == "render_3d")
+            return {.title = "3D Sky Render", .description = "Experimental: render lyrics in 3D world space (sky). May not work on all MCBE versions."};
         return {};
     }
 };
