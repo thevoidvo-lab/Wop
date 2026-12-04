@@ -26,11 +26,6 @@ jobs:
         with:
           submodules: recursive
 
-      - name: Unzip source code
-        run: |
-          unzip -o sky_lyrics_source.zip -d .
-          rm sky_lyrics_source.zip
-
       - name: Setup Android SDK/NDK
         uses: android-actions/setup-android@v4
         with:
