@@ -1,0 +1,208 @@
+{
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "integer",
+      "default": 1,
+      "title": "Config Version",
+      "description": "",
+      "readOnly": true
+    },
+    "enabled": {
+      "type": "boolean",
+      "default": true,
+      "title": "Enabled",
+      "description": "Master toggle for SkyLyrics mod."
+    },
+    "auth": {
+      "type": "object",
+      "properties": {
+        "client_id": {
+          "type": "string",
+          "default": "",
+          "title": "Client ID",
+          "description": "Your Spotify Developer App Client ID."
+        },
+        "client_secret": {
+          "type": "string",
+          "default": "",
+          "title": "Client Secret",
+          "description": "Your Spotify Developer App Client Secret."
+        },
+        "redirect_uri": {
+          "type": "string",
+          "default": "skylyrics://callback",
+          "title": "Redirect URI",
+          "description": "Must match Spotify App settings exactly.",
+          "readOnly": true
+        },
+        "access_token": {
+          "type": "string",
+          "default": "",
+          "title": "Access Token",
+          "description": "Current OAuth access token (auto-managed).",
+          "readOnly": true
+        },
+        "refresh_token": {
+          "type": "string",
+          "default": "",
+          "title": "Refresh Token",
+          "description": "Long-lived token for refreshing access (auto-managed).",
+          "readOnly": true
+        },
+        "token_expiry": {
+          "type": "integer",
+          "default": 0,
+          "title": "Token Expiry",
+          "description": "Unix timestamp (ms) when access token expires.",
+          "readOnly": true
+        },
+        "pkce_enabled": {
+          "type": "boolean",
+          "default": true,
+          "title": "Use PKCE",
+          "description": "Proof Key for Code Exchange.",
+          "readOnly": true
+        },
+        "pkce_verifier": {
+          "type": "string",
+          "default": "",
+          "title": "PKCE Verifier",
+          "description": "",
+          "readOnly": true
+        },
+        "pkce_challenge": {
+          "type": "string",
+          "default": "",
+          "title": "PKCE Challenge",
+          "description": "",
+          "readOnly": true
+        }
+      },
+      "title": "Spotify Authentication",
+      "description": "OAuth credentials and tokens for Spotify API access"
+    },
+    "display": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "default": true,
+          "title": "Show Lyrics",
+          "description": "Toggle lyrics overlay on/off."
+        },
+        "x_position": {
+          "type": "number",
+          "default": 0.5,
+          "title": "Horizontal Position",
+          "description": "0.0 = left, 0.5 = center, 1.0 = right.",
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "y_position": {
+          "type": "number",
+          "default": 0.85,
+          "title": "Vertical Position",
+          "description": "0.0 = top, 1.0 = bottom.",
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "scale": {
+          "type": "number",
+          "default": 1.0,
+          "title": "Text Scale",
+          "description": "Size multiplier for lyrics text.",
+          "minimum": 0.5,
+          "maximum": 3.0
+        },
+        "max_lines": {
+          "type": "integer",
+          "default": 4,
+          "title": "Max Visible Lines",
+          "description": "Number of lyric lines shown at once.",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "fade_distance": {
+          "type": "integer",
+          "default": 2,
+          "title": "Fade Distance",
+          "description": "Lines before/after current to show faded.",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "text_color": {
+          "type": "integer",
+          "default": 4294967295,
+          "title": "Text Color",
+          "description": "ARGB color for normal lyrics text."
+        },
+        "highlight_color": {
+          "type": "integer",
+          "default": 4294967040,
+          "title": "Highlight Color",
+          "description": "ARGB color for current line."
+        },
+        "background_color": {
+          "type": "integer",
+          "default": 2130706432,
+          "title": "Background Color",
+          "description": "ARGB color for text background."
+        },
+        "show_background": {
+          "type": "boolean",
+          "default": true,
+          "title": "Show Background",
+          "description": "Draw semi-transparent background behind lyrics."
+        },
+        "background_padding": {
+          "type": "number",
+          "default": 8.0,
+          "title": "Background Padding",
+          "description": "Padding around text in background.",
+          "minimum": 0.0,
+          "maximum": 50.0
+        },
+        "scroll_animation": {
+          "type": "boolean",
+          "default": true,
+          "title": "Scroll Animation",
+          "description": "Smooth transition between lyric lines."
+        },
+        "scroll_speed": {
+          "type": "number",
+          "default": 0.3,
+          "title": "Scroll Speed",
+          "description": "Seconds per line transition.",
+          "minimum": 0.05,
+          "maximum": 2.0
+        }
+      },
+      "title": "Lyrics Display Settings",
+      "description": "Customize how lyrics appear on screen"
+    },
+    "last_track_id": {
+      "type": "string",
+      "default": "",
+      "title": "Last Track ID",
+      "description": "Internal: last played track Spotify ID.",
+      "readOnly": true
+    },
+    "last_update": {
+      "type": "integer",
+      "default": 0,
+      "title": "Last Update",
+      "description": "Internal: timestamp of last lyrics fetch.",
+      "readOnly": true
+    },
+    "update_interval_ms": {
+      "type": "integer",
+      "default": 5000,
+      "title": "Update Interval (ms)",
+      "description": "How often to check for track changes.",
+      "minimum": 3000
+    }
+  },
+  "title": "SkyLyrics Configuration",
+  "description": "Spotify lyrics overlay for Minecraft Bedrock on Android"
+}

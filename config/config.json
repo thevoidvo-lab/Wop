@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "enabled": true,
+  "auth": {
+    "client_id": "",
+    "client_secret": "",
+    "redirect_uri": "skylyrics://callback",
+    "access_token": "",
+    "refresh_token": "",
+    "token_expiry": 0,
+    "pkce_enabled": true,
+    "pkce_verifier": "",
+    "pkce_challenge": ""
+  },
+  "display": {
+    "enabled": true,
+    "x_position": 0.5,
+    "y_position": 0.85,
+    "scale": 1.0,
+    "max_lines": 4,
+    "fade_distance": 2,
+    "text_color": 4294967295,
+    "highlight_color": 4294967040,
+    "background_color": 2130706432,
+    "show_background": true,
+    "background_padding": 8.0,
+    "scroll_animation": true,
+    "scroll_speed": 0.3
+  },
+  "last_track_id": "",
+  "last_update": 0,
+  "update_interval_ms": 5000
+}
