@@ -48,13 +48,7 @@ set(FMT_DOC OFF CACHE BOOL "Disable fmt docs" FORCE)
 set(FMT_TEST OFF CACHE BOOL "Disable fmt tests" FORCE)
 set(FMT_INSTALL OFF CACHE BOOL "Disable fmt install rules" FORCE)
 
-FetchContent_Declare(
-    cpp_httplib
-    GIT_REPOSITORY https://github.com/yhirose/cpp-httplib.git
-    GIT_TAG v0.15.3
-)
-
-FetchContent_MakeAvailable(preloader_android nlohmann_json boost_pfr magic_enum fmt cpp_httplib)
+FetchContent_MakeAvailable(preloader_android nlohmann_json boost_pfr magic_enum fmt)
 
 FetchContent_GetProperties(preloader_android)
 set(LEVI_PRELOADER_INCLUDE_DIR "${preloader_android_SOURCE_DIR}/include")
@@ -139,7 +133,6 @@ target_include_directories(${MOD_LIBRARY_NAME}
     PRIVATE
         src
         "${LEVI_PRELOADER_INCLUDE_DIR}"
-        "${cpp_httplib_SOURCE_DIR}"
 )
 
 target_compile_options(${MOD_LIBRARY_NAME}
