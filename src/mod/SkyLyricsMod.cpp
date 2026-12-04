@@ -7,7 +7,6 @@
 #include <filesystem>
 #include <thread>
 #include <chrono>
-#include <sstream>
 #include <memory>
 
 namespace sky_lyrics {
@@ -42,13 +41,10 @@ bool SkyLyricsMod::load() {
     }
     mConfig = mConfigFile->value();
 
-    mAuth = std::make_unique<SpotifyAuth>(mConfig.auth);
-    mAuth->setTokenUpdateCallback([this](const SpotifyAuthConfig& config) {
-        mConfig.auth = config;
-        saveConfig();
-    });
+    jni_media_session_ = std::make_unique<JniMediaSession>(nullptr);
+    // JNI init will be called from Java side via JNI_OnLoad or similar
 
-    mFetcher = std::make_unique<LyricsFetcher>(*mAuth);
+    mFetcher = std::make_unique<LyricsFetcher>();
     mFetcher->setProgressCallback([this](const std::string& msg) {
         getSelf().getLogger().debug("LyricsFetcher: {}", msg);
     });
@@ -68,11 +64,7 @@ bool SkyLyricsMod::enable() {
         return true;
     }
 
-    if (mAuth->isAuthenticated()) {
-        startBackgroundWorker();
-    } else {
-        self.getLogger().info("Not authenticated with Spotify.");
-    }
+    startBackgroundWorker();
 
     self.getLogger().info("SkyLyrics enabled");
     return true;
@@ -99,51 +91,27 @@ bool SkyLyricsMod::unload() {
     return true;
 }
 
-void SkyLyricsMod::startAuthFlow() {
+void SkyLyricsMod::onTrackChanged(const char* title, const char* artist, const char* album,
+                                  int64_t duration_ms, int64_t progress_ms, bool is_playing) {
     auto& self = getSelf();
+    self.getLogger().debug("Track changed: {} - {}", title ? title : "unknown", artist ? artist : "unknown");
 
-    if (mConfig.auth.client_id.empty() || mConfig.auth.client_secret.empty()) {
-        showNotification("SkyLyrics", "Please set Client ID and Client Secret first");
-        return;
-    }
+    current_track_.title = title ? title : "";
+    current_track_.artist = artist ? artist : "";
+    current_track_.album = album ? album : "";
+    current_track_.duration_ms = duration_ms;
+    current_track_.progress_ms = progress_ms;
+    current_track_.is_playing = is_playing;
 
-    std::string auth_url = mAuth->startAuthorization();
-    if (auth_url.empty()) {
-        showNotification("SkyLyrics", "Failed to generate auth URL");
-        return;
-    }
+    auto now = std::chrono::duration_cast<std::chrono::milliseconds>(
+        std::chrono::system_clock::now().time_since_epoch()
+    ).count();
+    current_track_.update_time_ms = now;
 
-    mPendingAuthUrl = auth_url;
+    mOverlay->updateProgress(progress_ms, is_playing);
 
-    self.getLogger().info("Auth URL: {}", auth_url);
-    showNotification("SkyLyrics Auth", "Open auth URL in browser");
-}
-
-void SkyLyricsMod::handleAuthCallback(std::string_view url) {
-    std::string url_str(url);
-    size_t code_pos = url_str.find("code=");
-    if (code_pos == std::string::npos) {
-        showNotification("SkyLyrics", "Invalid callback URL");
-        return;
-    }
-
-    size_t code_start = code_pos + 5;
-    size_t code_end = url_str.find('&', code_start);
-    if (code_end == std::string::npos) code_end = url_str.length();
-
-    std::string code = url_str.substr(code_start, code_end - code_start);
-
-    auto& self = getSelf();
-    self.getLogger().info("Received auth callback with code");
-
-    auto result = mAuth->handleCallback(code);
-    if (result.success) {
-        showNotification("SkyLyrics", "Auth code received. Token exchange needs OpenSSL.");
-        self.getLogger().info("Spotify auth callback processed");
-    } else {
-        showNotification("SkyLyrics", "Auth failed: " + result.error);
-        self.getLogger().error("Auth failed: {}", result.error);
-    }
+    // Fetch lyrics for new track
+    fetchAndUpdateLyrics();
 }
 
 void SkyLyricsMod::startBackgroundWorker() {
@@ -186,25 +154,16 @@ void SkyLyricsMod::workerLoop() {
 void SkyLyricsMod::fetchAndUpdateLyrics() {
     auto& self = getSelf();
 
-    if (!mAuth->isAuthenticated()) return;
     if (!mConfig.enabled) return;
 
-    auto result = mFetcher->fetchCurrentLyrics();
+    auto result = mFetcher->fetchLyrics(current_track_);
 
     if (result.success) {
-        if (result.track.id != mConfig.last_track_id) {
-            mConfig.last_track_id = result.track.id;
-            mConfig.last_update = std::chrono::duration_cast<std::chrono::milliseconds>(
-                std::chrono::system_clock::now().time_since_epoch()
-            ).count();
-            saveConfig();
-        }
+        self.getLogger().info("Lyrics fetched from {}", result.source);
         mOverlay->setLyrics(result);
+    } else {
+        self.getLogger().warn("Lyrics fetch failed: {}", result.error);
     }
-}
-
-void SkyLyricsMod::updateTrackProgress() {
-    // Not implemented without HTTP
 }
 
 void SkyLyricsMod::saveConfig() {

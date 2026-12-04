@@ -7,7 +7,7 @@
 #include <optional>
 
 #include "mod/Config.h"
-#include "mod/SpotifyAuth.h"
+#include "mod/JniMediaSession.h"
 #include "mod/LyricsFetcher.h"
 #include "mod/LyricsOverlay.h"
 
@@ -24,14 +24,17 @@ public:
 
     [[nodiscard]] ll::mod::NativeMod& getSelf() const { return mSelf; }
 
+    // Lifecycle
     bool load();
     bool enable();
     bool disable();
     bool unload();
 
-    void startAuthFlow();
-    void handleAuthCallback(std::string_view url);
+    // Called from JNI when MediaSession track changes
+    void onTrackChanged(const char* title, const char* artist, const char* album,
+                        int64_t duration_ms, int64_t progress_ms, bool is_playing);
 
+    // Background worker
     void startBackgroundWorker();
     void stopBackgroundWorker();
 
@@ -39,19 +42,22 @@ private:
     ll::mod::NativeMod& mSelf;
     ModConfig mConfig;
 
+    // Components
     std::unique_ptr<pl::config::ConfigFile<ModConfig>> mConfigFile;
-    std::unique_ptr<SpotifyAuth> mAuth;
+    std::unique_ptr<JniMediaSession> jni_media_session_;
     std::unique_ptr<LyricsFetcher> mFetcher;
     std::unique_ptr<LyricsOverlay> mOverlay;
 
+    // Background thread
     std::thread mWorkerThread;
     std::atomic<bool> mWorkerRunning{false};
-    std::string mPendingAuthUrl;
+    TrackInfo current_track_;
 
+    // Worker loop
     void workerLoop();
     void fetchAndUpdateLyrics();
-    void updateTrackProgress();
 
+    // Config helpers
     void saveConfig();
     void showNotification(std::string_view title, std::string_view message);
 };

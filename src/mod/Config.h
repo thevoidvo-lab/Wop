@@ -7,18 +7,6 @@
 
 namespace sky_lyrics {
 
-struct SpotifyAuthConfig {
-    std::string client_id = "";
-    std::string client_secret = "";
-    std::string redirect_uri = "skylyrics://callback";
-    std::string access_token = "";
-    std::string refresh_token = "";
-    int64_t token_expiry = 0;
-    bool pkce_enabled = true;
-    std::string pkce_verifier = "";
-    std::string pkce_challenge = "";
-};
-
 struct LyricsDisplayConfig {
     bool enabled = true;
     float x_position = 0.5f;
@@ -38,11 +26,12 @@ struct LyricsDisplayConfig {
 struct ModConfig {
     int version = 1;
     bool enabled = true;
-    SpotifyAuthConfig auth;
     LyricsDisplayConfig display;
     std::string last_track_id = "";
     int64_t last_update = 0;
     int update_interval_ms = 5000;
+    std::string source_priority = "lrclib,simpmusic,unison,kugou,youlyplus,betterlyrics";
+    std::string language_pref = "en,ko,zh,ja";
 };
 
 nlohmann::json makeDefaultConfigJson();
@@ -52,7 +41,7 @@ nlohmann::json makeConfigSchemaJson();
 
 template <> struct pl::config::Schema<sky_lyrics::ModConfig> {
     static constexpr std::string_view title = "SkyLyrics Configuration";
-    static constexpr std::string_view description = "Spotify lyrics overlay for Minecraft Bedrock on Android";
+    static constexpr std::string_view description = "Lyrics overlay for Minecraft Bedrock on Android";
 
     static constexpr FieldSchema field(std::string_view name) {
         using namespace sky_lyrics;
@@ -60,43 +49,18 @@ template <> struct pl::config::Schema<sky_lyrics::ModConfig> {
             return {.title = "Config Version", .description = "", .readOnly = true};
         if (name == "enabled")
             return {.title = "Enabled", .description = "Master toggle for SkyLyrics mod."};
-        if (name == "auth")
-            return {.title = "Spotify Authentication", .description = "Spotify API credentials and tokens."};
         if (name == "display")
             return {.title = "Lyrics Display", .description = "Lyrics overlay appearance settings."};
         if (name == "last_track_id")
-            return {.title = "Last Track ID", .description = "Internal: last played track Spotify ID.", .readOnly = true};
+            return {.title = "Last Track ID", .description = "Internal: last played track ID.", .readOnly = true};
         if (name == "last_update")
             return {.title = "Last Update", .description = "Internal: timestamp of last lyrics fetch.", .readOnly = true};
         if (name == "update_interval_ms")
             return {.title = "Update Interval (ms)", .description = "How often to check for track changes.", .minimum = 3000};
-        return {};
-    }
-};
-
-template <> struct pl::config::Schema<sky_lyrics::SpotifyAuthConfig> {
-    static constexpr std::string_view title = "Spotify Authentication";
-    static constexpr std::string_view description = "OAuth credentials and tokens for Spotify API access";
-
-    static constexpr FieldSchema field(std::string_view name) {
-        if (name == "client_id")
-            return {.title = "Client ID", .description = "Your Spotify Developer App Client ID."};
-        if (name == "client_secret")
-            return {.title = "Client Secret", .description = "Your Spotify Developer App Client Secret."};
-        if (name == "redirect_uri")
-            return {.title = "Redirect URI", .description = "Must match Spotify App settings exactly.", .readOnly = true};
-        if (name == "access_token")
-            return {.title = "Access Token", .description = "Current OAuth access token (auto-managed).", .readOnly = true};
-        if (name == "refresh_token")
-            return {.title = "Refresh Token", .description = "Long-lived token for refreshing access (auto-managed).", .readOnly = true};
-        if (name == "token_expiry")
-            return {.title = "Token Expiry", .description = "Unix timestamp (ms) when access token expires.", .readOnly = true};
-        if (name == "pkce_enabled")
-            return {.title = "Use PKCE", .description = "Proof Key for Code Exchange.", .readOnly = true};
-        if (name == "pkce_verifier")
-            return {.title = "PKCE Verifier", .description = "", .readOnly = true};
-        if (name == "pkce_challenge")
-            return {.title = "PKCE Challenge", .description = "", .readOnly = true};
+        if (name == "source_priority")
+            return {.title = "Source Priority", .description = "Lyrics source order (comma-separated)."};
+        if (name == "language_pref")
+            return {.title = "Language Preference", .description = "Preferred language codes (comma-separated)."};
         return {};
     }
 };
