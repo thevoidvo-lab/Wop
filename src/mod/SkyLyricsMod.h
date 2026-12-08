@@ -10,24 +10,12 @@
 
 #include "mod/Config.h"
 #include "mod/LyricsOverlay.h"
+#include "mod/LyricsFetcher.h"
 
 #include <pl/Mod.hpp>
 #include <pl/Config.hpp>
 
 namespace sky_lyrics {
-
-struct TrackInfo {
-    std::string id;
-    std::string title;
-    std::string artist;
-    std::string album;
-    int64_t duration_ms = 0;
-    int64_t progress_ms = 0;
-    bool is_playing = false;
-    int64_t update_time_ms = 0;
-};
-
-class LyricsFetcher; // forward declaration
 
 class SkyLyricsMod {
 public:
