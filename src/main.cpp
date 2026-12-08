@@ -1,5 +1,5 @@
-#include "mod/SkyLyricsMod.h"
+#include "mod/PrivateHomeMod.h"
 
 #include <pl/Mod.hpp>
 
-PL_REGISTER_MOD(sky_lyrics::SkyLyricsMod, sky_lyrics::SkyLyricsMod::instance());
+PL_REGISTER_MOD(privatehome::PrivateHomeMod, privatehome::PrivateHomeMod::instance());

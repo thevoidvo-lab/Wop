@@ -5,100 +5,61 @@
 
 #include <pl/Config.hpp>
 
-namespace sky_lyrics {
+namespace privatehome {
 
-struct LyricsDisplayConfig {
+struct HomeConfig {
     bool enabled = true;
-    float x_position = 0.5f;
-    float y_position = 0.15f;      // Default: atas layar (langit)
-    float scale = 1.5f;            // Default: lebih besar untuk langit
-    int max_lines = 6;             // Default: lebih banyak baris
-    int fade_distance = 3;
-    uint32_t text_color = 0xFFFFFFFF;
-    uint32_t highlight_color = 0x00FFFFFF;  // Cyan/cerlang untuk langit
-    uint32_t background_color = 0x40000000; // Sedikit transparan
-    bool show_background = true;
-    float background_padding = 12.0f;
-    bool scroll_animation = true;
-    float scroll_speed = 0.4f;
-    bool render_3d = false;  // Experimental: render lyrics in 3D world space (sky)
+    int cooldownSeconds = 5;
+    int maxHomesPerPlayer = 1;
+    int maxWarpsPerPlayer = 10;
+    bool opOnly = false;
+    bool allowInAllWorlds = true;
 };
 
 struct ModConfig {
     int version = 1;
     bool enabled = true;
-    LyricsDisplayConfig display;
-    std::string last_track_id = "";
-    int64_t last_update = 0;
-    int update_interval_ms = 5000;
-    std::string source_priority = "lrclib,simpmusic,unison,kugou,youlyplus,betterlyrics";
-    std::string language_pref = "en,ko,zh,ja";
+    HomeConfig home;
 };
 
 nlohmann::json makeDefaultConfigJson();
 nlohmann::json makeConfigSchemaJson();
 
-} // namespace sky_lyrics
+} // namespace privatehome
 
-template <> struct pl::config::Schema<sky_lyrics::ModConfig> {
-    static constexpr std::string_view title = "SkyLyrics Configuration";
-    static constexpr std::string_view description = "Lyrics overlay for Minecraft Bedrock on Android";
+template <> struct pl::config::Schema<privatehome::ModConfig> {
+    static constexpr std::string_view title = "PrivateHome Configuration";
+    static constexpr std::string_view description = "Private home and warp system for Minecraft Bedrock";
 
     static constexpr FieldSchema field(std::string_view name) {
-        using namespace sky_lyrics;
+        using namespace privatehome;
         if (name == "version")
             return {.title = "Config Version", .description = "", .readOnly = true};
         if (name == "enabled")
-            return {.title = "Enabled", .description = "Master toggle for SkyLyrics mod."};
-        if (name == "display")
-            return {.title = "Lyrics Display", .description = "Lyrics overlay appearance settings."};
-        if (name == "last_track_id")
-            return {.title = "Last Track ID", .description = "Internal: last played track ID.", .readOnly = true};
-        if (name == "last_update")
-            return {.title = "Last Update", .description = "Internal: timestamp of last lyrics fetch.", .readOnly = true};
-        if (name == "update_interval_ms")
-            return {.title = "Update Interval (ms)", .description = "How often to check for track changes.", .minimum = 3000};
-        if (name == "source_priority")
-            return {.title = "Source Priority", .description = "Lyrics source order (comma-separated)."};
-        if (name == "language_pref")
-            return {.title = "Language Preference", .description = "Preferred language codes (comma-separated)."};
+            return {.title = "Enabled", .description = "Master toggle for PrivateHome mod."};
+        if (name == "home")
+            return {.title = "Home Settings", .description = "Home and warp system settings."};
         return {};
     }
 };
 
-template <> struct pl::config::Schema<sky_lyrics::LyricsDisplayConfig> {
-    static constexpr std::string_view title = "Lyrics Display Settings";
-    static constexpr std::string_view description = "Customize how lyrics appear on screen";
+template <> struct pl::config::Schema<privatehome::HomeConfig> {
+    static constexpr std::string_view title = "Home System Settings";
+    static constexpr std::string_view description = "Configure home and warp behavior";
 
     static constexpr FieldSchema field(std::string_view name) {
         if (name == "enabled")
-            return {.title = "Show Lyrics", .description = "Toggle lyrics overlay on/off."};
-        if (name == "x_position")
-            return {.title = "Horizontal Position", .description = "0.0 = left, 0.5 = center, 1.0 = right.", .minimum = 0.0, .maximum = 1.0};
-        if (name == "y_position")
-            return {.title = "Vertical Position", .description = "0.0 = top, 1.0 = bottom.", .minimum = 0.0, .maximum = 1.0};
-        if (name == "scale")
-            return {.title = "Text Scale", .description = "Size multiplier for lyrics text.", .minimum = 0.5, .maximum = 3.0};
-        if (name == "max_lines")
-            return {.title = "Max Visible Lines", .description = "Number of lyric lines shown at once.", .minimum = 1, .maximum = 10};
-        if (name == "fade_distance")
-            return {.title = "Fade Distance", .description = "Lines before/after current to show faded.", .minimum = 0, .maximum = 5};
-        if (name == "text_color")
-            return {.title = "Text Color", .description = "ARGB color for normal lyrics text."};
-        if (name == "highlight_color")
-            return {.title = "Highlight Color", .description = "ARGB color for current line."};
-        if (name == "background_color")
-            return {.title = "Background Color", .description = "ARGB color for text background."};
-        if (name == "show_background")
-            return {.title = "Show Background", .description = "Draw semi-transparent background behind lyrics."};
-        if (name == "background_padding")
-            return {.title = "Background Padding", .description = "Padding around text in background.", .minimum = 0.0, .maximum = 50.0};
-        if (name == "scroll_animation")
-            return {.title = "Scroll Animation", .description = "Smooth transition between lyric lines."};
-        if (name == "scroll_speed")
-            return {.title = "Scroll Speed", .description = "Seconds per line transition.", .minimum = 0.05, .maximum = 2.0};
-        if (name == "render_3d")
-            return {.title = "3D Sky Render", .description = "Experimental: render lyrics in 3D world space (sky). May not work on all MCBE versions."};
+            return {.title = "Enabled", .description = "Master toggle for home system."};
+        if (name == "cooldownSeconds")
+            return {.title = "Cooldown (seconds)", .description = "Seconds between home/warp uses.", .minimum = 0, .maximum = 3600};
+        if (name == "maxHomesPerPlayer")
+            return {.title = "Max Homes per Player", .description = "Maximum home points per player.", .minimum = 1, .maximum = 100};
+        if (name == "maxWarpsPerPlayer")
+            return {.title = "Max Warps per Player", .description = "Maximum named warps per player.", .minimum = 1, .maximum = 100};
+        if (name == "opOnly")
+            return {.title = "OP Only", .description = "Only OPs can use home/warp commands."};
+        if (name == "allowInAllWorlds")
+            return {.title = "Allow in All Worlds", .description = "Allow home/warp in all worlds or only overworld."};
         return {};
     }
 };

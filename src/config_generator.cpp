@@ -18,12 +18,12 @@ int main(int argc, char* argv[]) {
         return 1;
     }
 
-    nlohmann::json default_config = sky_lyrics::makeDefaultConfigJson();
+    nlohmann::json default_config = privatehome::makeDefaultConfigJson();
     std::ofstream config_file(output_dir + "/config.json");
     config_file << default_config.dump(2) << "\n";
     config_file.close();
 
-    nlohmann::json schema = sky_lyrics::makeConfigSchemaJson();
+    nlohmann::json schema = privatehome::makeConfigSchemaJson();
     std::ofstream schema_file(output_dir + "/config.schema.json");
     schema_file << schema.dump(2) << "\n";
     schema_file.close();
