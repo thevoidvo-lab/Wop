@@ -14,74 +14,6 @@
       "title": "Enabled",
       "description": "Master toggle for SkyLyrics mod."
     },
-    "auth": {
-      "type": "object",
-      "properties": {
-        "client_id": {
-          "type": "string",
-          "default": "",
-          "title": "Client ID",
-          "description": "Your Spotify Developer App Client ID."
-        },
-        "client_secret": {
-          "type": "string",
-          "default": "",
-          "title": "Client Secret",
-          "description": "Your Spotify Developer App Client Secret."
-        },
-        "redirect_uri": {
-          "type": "string",
-          "default": "skylyrics://callback",
-          "title": "Redirect URI",
-          "description": "Must match Spotify App settings exactly.",
-          "readOnly": true
-        },
-        "access_token": {
-          "type": "string",
-          "default": "",
-          "title": "Access Token",
-          "description": "Current OAuth access token (auto-managed).",
-          "readOnly": true
-        },
-        "refresh_token": {
-          "type": "string",
-          "default": "",
-          "title": "Refresh Token",
-          "description": "Long-lived token for refreshing access (auto-managed).",
-          "readOnly": true
-        },
-        "token_expiry": {
-          "type": "integer",
-          "default": 0,
-          "title": "Token Expiry",
-          "description": "Unix timestamp (ms) when access token expires.",
-          "readOnly": true
-        },
-        "pkce_enabled": {
-          "type": "boolean",
-          "default": true,
-          "title": "Use PKCE",
-          "description": "Proof Key for Code Exchange.",
-          "readOnly": true
-        },
-        "pkce_verifier": {
-          "type": "string",
-          "default": "",
-          "title": "PKCE Verifier",
-          "description": "",
-          "readOnly": true
-        },
-        "pkce_challenge": {
-          "type": "string",
-          "default": "",
-          "title": "PKCE Challenge",
-          "description": "",
-          "readOnly": true
-        }
-      },
-      "title": "Spotify Authentication",
-      "description": "OAuth credentials and tokens for Spotify API access"
-    },
     "display": {
       "type": "object",
       "properties": {
@@ -89,7 +21,7 @@
           "type": "boolean",
           "default": true,
           "title": "Show Lyrics",
-          "description": "Toggle lyrics overlay on/off."
+          "description": "Toggle overlay on/off."
         },
         "x_position": {
           "type": "number",
@@ -101,7 +33,7 @@
         },
         "y_position": {
           "type": "number",
-          "default": 0.85,
+          "default": 0.15,
           "title": "Vertical Position",
           "description": "0.0 = top, 1.0 = bottom.",
           "minimum": 0.0,
@@ -109,15 +41,15 @@
         },
         "scale": {
           "type": "number",
-          "default": 1.0,
+          "default": 1.5,
           "title": "Text Scale",
-          "description": "Size multiplier for lyrics text.",
+          "description": "Size multiplier.",
           "minimum": 0.5,
-          "maximum": 3.0
+          "maximum": 5.0
         },
         "max_lines": {
           "type": "integer",
-          "default": 4,
+          "default": 6,
           "title": "Max Visible Lines",
           "description": "Number of lyric lines shown at once.",
           "minimum": 1,
@@ -125,7 +57,7 @@
         },
         "fade_distance": {
           "type": "integer",
-          "default": 2,
+          "default": 3,
           "title": "Fade Distance",
           "description": "Lines before/after current to show faded.",
           "minimum": 0,
@@ -139,13 +71,13 @@
         },
         "highlight_color": {
           "type": "integer",
-          "default": 4294967040,
+          "default": 16777215,
           "title": "Highlight Color",
           "description": "ARGB color for current line."
         },
         "background_color": {
           "type": "integer",
-          "default": 2130706432,
+          "default": 1073741824,
           "title": "Background Color",
           "description": "ARGB color for text background."
         },
@@ -153,15 +85,15 @@
           "type": "boolean",
           "default": true,
           "title": "Show Background",
-          "description": "Draw semi-transparent background behind lyrics."
+          "description": "Draw background behind lyrics."
         },
         "background_padding": {
           "type": "number",
-          "default": 8.0,
+          "default": 12.0,
           "title": "Background Padding",
-          "description": "Padding around text in background.",
+          "description": "Padding in pixels.",
           "minimum": 0.0,
-          "maximum": 50.0
+          "maximum": 100.0
         },
         "scroll_animation": {
           "type": "boolean",
@@ -171,7 +103,7 @@
         },
         "scroll_speed": {
           "type": "number",
-          "default": 0.3,
+          "default": 0.4,
           "title": "Scroll Speed",
           "description": "Seconds per line transition.",
           "minimum": 0.05,
@@ -191,7 +123,7 @@
       "type": "string",
       "default": "",
       "title": "Last Track ID",
-      "description": "Internal: last played track Spotify ID.",
+      "description": "Internal: last played track ID.",
       "readOnly": true
     },
     "last_update": {
@@ -207,6 +139,25 @@
       "title": "Update Interval (ms)",
       "description": "How often to check for track changes.",
       "minimum": 3000
+    },
+    "paxsenix_api_key": {
+      "type": "string",
+      "default": "",
+      "title": "Paxsenix API Key",
+      "description": "Your Paxsenix API key (optional).",
+      "readOnly": false
+    },
+    "source_priority": {
+      "type": "string",
+      "default": "lrclib,kugou,netease,genius,musixmatch,youtube,paxsenix",
+      "title": "Lyrics Source Priority",
+      "description": "Comma-separated source order (lrclib,kugou,netease,paxsenix,...)"
+    },
+    "language_pref": {
+      "type": "string",
+      "default": "en,ko,zh,ja",
+      "title": "Language Preference",
+      "description": "Preferred language codes (en,ko,zh,ja)."
     }
   },
   "title": "SkyLyrics Configuration",

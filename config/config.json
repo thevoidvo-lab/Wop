@@ -1,34 +1,26 @@
 {
   "version": 1,
   "enabled": true,
-  "auth": {
-    "client_id": "",
-    "client_secret": "",
-    "redirect_uri": "skylyrics://callback",
-    "access_token": "",
-    "refresh_token": "",
-    "token_expiry": 0,
-    "pkce_enabled": true,
-    "pkce_verifier": "",
-    "pkce_challenge": ""
-  },
   "display": {
     "enabled": true,
     "x_position": 0.5,
-    "y_position": 0.85,
-    "scale": 1.0,
-    "max_lines": 4,
-    "fade_distance": 2,
+    "y_position": 0.15,
+    "scale": 1.5,
+    "max_lines": 6,
+    "fade_distance": 3,
     "text_color": 4294967295,
-    "highlight_color": 4294967040,
-    "background_color": 2130706432,
+    "highlight_color": 16777215,
+    "background_color": 1073741824,
     "show_background": true,
-    "background_padding": 8.0,
+    "background_padding": 12.0,
     "scroll_animation": true,
-    "scroll_speed": 0.3,
+    "scroll_speed": 0.4,
     "render_3d": false
   },
   "last_track_id": "",
   "last_update": 0,
-  "update_interval_ms": 5000
+  "update_interval_ms": 5000,
+  "paxsenix_api_key": "",
+  "source_priority": "lrclib,kugou,netease,genius,musixmatch,youtube,paxsenix",
+  "language_pref": "en,ko,zh,ja"
 }

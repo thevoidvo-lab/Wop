@@ -21,7 +21,7 @@ struct LyricsDisplayConfig {
     float background_padding = 12.0f;
     bool scroll_animation = true;
     float scroll_speed = 0.4f;
-    bool render_3d = false; // experimental 3D world render (sky)
+    bool render_3d = false; // experimental 3D world render
 };
 
 struct ModConfig {

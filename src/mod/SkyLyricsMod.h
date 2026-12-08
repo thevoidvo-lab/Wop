@@ -27,6 +27,7 @@ struct TrackInfo {
 };
 
 class LyricsOverlay; // forward declaration
+class TcpServer;     // forward declaration
 
 class SkyLyricsMod {
 public:
@@ -60,6 +61,7 @@ private:
     // Components
     std::unique_ptr<pl::config::ConfigFile<ModConfig>> mConfigFile;
     std::unique_ptr<LyricsOverlay> mOverlay;
+    std::unique_ptr<TcpServer> mTcpServer;
 
     // Background thread
     std::thread mWorkerThread;

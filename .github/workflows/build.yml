@@ -36,12 +36,12 @@ jobs:
 
       - name: Accept SDK licenses
         run: |
-          $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses
+          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
 
       - name: Install dependencies
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq ninja-build libssl-dev unzip
+          sudo apt-get install -y -qq ninja-build libssl-dev unzip jq
 
       - name: Cache Gradle/CMake
         uses: actions/cache@v4
@@ -77,34 +77,23 @@ jobs:
           LEVIPACK=$(ls build-${{ matrix.abi }}/sky_lyrics-*.levipack)
           echo "Verifying: $LEVIPACK"
           unzip -l "$LEVIPACK"
-          # Extract to temp dir for validation
           TMPDIR=$(mktemp -d)
           unzip -q "$LEVIPACK" -d "$TMPDIR"
           echo "Extracted contents:"
           find "$TMPDIR" -type f | sort
-          # Verify required files exist
           MOD_ID="sky_lyrics"
-          if [[ ! -f "$TMPDIR/$MOD_ID/manifest.json" ]]; then
-            echo "ERROR: manifest.json missing!"
-            exit 1
-          fi
-          if [[ ! -f "$TMPDIR/$MOD_ID/lib${MOD_ID}.so" ]]; then
-            echo "ERROR: lib${MOD_ID}.so missing!"
-            exit 1
-          fi
-          if [[ ! -f "$TMPDIR/$MOD_ID/config/config.json" ]]; then
-            echo "ERROR: config/config.json missing!"
-            exit 1
-          fi
-          if [[ ! -f "$TMPDIR/$MOD_ID/config/config.schema.json" ]]; then
-            echo "ERROR: config/config.schema.json missing!"
-            exit 1
-          fi
+          for f in "$TMPDIR/$MOD_ID/manifest.json" \
+                   "$TMPDIR/$MOD_ID/lib${MOD_ID}.so" \
+                   "$TMPDIR/$MOD_ID/config/config.json" \
+                   "$TMPDIR/$MOD_ID/config/config.schema.json"; do
+            if [[ ! -f "$f" ]]; then
+              echo "ERROR: Missing $f"
+              exit 1
+            fi
+          done
           echo "✓ All required files present"
-          # Show manifest
           echo "Manifest:"
           cat "$TMPDIR/$MOD_ID/manifest.json" | jq .
-          # Cleanup
           rm -rf "$TMPDIR"
 
       - name: Upload artifact
