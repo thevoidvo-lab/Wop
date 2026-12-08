@@ -5,9 +5,6 @@
 
 namespace sky_lyrics {
 
-static const std::string LRCLIB_API = "https://lrclib.net/api/get";
-static const std::string LRCLIB_SEARCH = "https://lrclib.net/api/search";
-
 LyricsFetcher::LyricsFetcher() {
     lang_pref_ = {"en", "ko", "zh", "ja", "ja-JP", "ko-KR", "zh-CN", "zh-TW"};
 }
@@ -15,53 +12,50 @@ LyricsFetcher::LyricsFetcher() {
 LyricsFetcher::~LyricsFetcher() = default;
 
 LyricsResult LyricsFetcher::fetchLyrics(const TrackInfo& track) {
-    reportProgress("Fetching lyrics for: " + track.name + " - " + track.artist);
+    reportProgress("Fetching lyrics for: " + track.title + " - " + track.artist);
 
-    // Try lrclib first
-    auto result = fetchFromLrclib(track.artist, track.name, track.id);
+    auto result = fetchFromLrclib(track.artist, track.title);
     if (result.success && !result.lines.empty()) {
         result.track = track;
         return result;
     }
 
-    // Try other sources
-    result = fetchFromSimpMusic(track.artist, track.name);
+    result = fetchFromSimpMusic(track.artist, track.title);
     if (result.success && !result.lines.empty()) {
         result.track = track;
         return result;
     }
 
-    result = fetchFromUnison(track.artist, track.name);
+    result = fetchFromUnison(track.artist, track.title);
     if (result.success && !result.lines.empty()) {
         result.track = track;
         return result;
     }
 
-    result = fetchFromKuGou(track.artist, track.name);
+    result = fetchFromKuGou(track.artist, track.title);
     if (result.success && !result.lines.empty()) {
         result.track = track;
         return result;
     }
 
-    result = fetchFromYouLyPlus(track.artist, track.name);
+    result = fetchFromYouLyPlus(track.artist, track.title);
     if (result.success && !result.lines.empty()) {
         result.track = track;
         return result;
     }
 
-    result = fetchFromBetterLyrics(track.artist, track.name);
+    result = fetchFromBetterLyrics(track.artist, track.title);
     if (result.success && !result.lines.empty()) {
         result.track = track;
         return result;
     }
 
-    result = fetchFromPaxsenix(track.artist, track.name);
+    result = fetchFromPaxsenix(track.artist, track.title);
     if (result.success && !result.lines.empty()) {
         result.track = track;
         return result;
     }
 
-    // Nothing found
     result.success = true;
     result.track = track;
     result.error = "No lyrics found from any source";
@@ -76,20 +70,8 @@ LyricsResult LyricsFetcher::searchLyrics(const std::string& artist, const std::s
     return fetchLyrics(dummy);
 }
 
-LyricsResult LyricsFetcher::fetchFromLrclib(const std::string& artist, const std::string& title, std::string_view track_id) {
-    LyricsResult result;
-    result.success = false;
-
-    // Build URL
-    std::string url = LRCLIB_API + "?artist_name=" + artist + "&track_name=" + title;
-    if (!track_id.empty()) {
-        url += "&spotify_id=" + track_id;
-    }
-
-    // In a real implementation, this would use cpp-httplib or similar
-    // For now, return empty - actual HTTP fetching would need implementation
-    result.error = "HTTP fetching not implemented in this build";
-    return result;
+LyricsResult LyricsFetcher::fetchFromLrclib(const std::string& artist, const std::string& title) {
+    return {false, "", {}, {}, false, "lrclib", "HTTP not available"};
 }
 
 LyricsResult LyricsFetcher::fetchFromSimpMusic(const std::string& artist, const std::string& title) {
@@ -112,12 +94,8 @@ LyricsResult LyricsFetcher::fetchFromBetterLyrics(const std::string& artist, con
     return {false, "", {}, {}, false, "betterlyrics", "unknown"};
 }
 
-LyricsResult LyricsFetcher::fetchFromPaxsenix(const std::string& artist, const std::string& title, const std::string& api_key) {
-    LyricsResult result;
-    result.success = false;
-    result.source = "paxsenix";
-    result.error = "Paxsenix requires API key and HTTP client";
-    return result;
+LyricsResult LyricsFetcher::fetchFromPaxsenix(const std::string& artist, const std::string& title) {
+    return {false, "", {}, {}, false, "paxsenix", "HTTP not available"};
 }
 
 std::vector<LyricLine> LyricsFetcher::parseLrcFormat(std::string_view lrc_text) {
@@ -171,7 +149,7 @@ std::vector<LyricLine> LyricsFetcher::parsePlainText(std::string_view text) {
         line.erase(line.find_last_not_of(" \t\r\n") + 1);
         if (!line.empty()) {
             lines.push_back({timestamp, line, "", ""});
-            timestamp += 3000; // Estimate 3 seconds per line
+            timestamp += 3000;
         }
     }
 

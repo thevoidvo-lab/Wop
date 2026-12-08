@@ -116,6 +116,7 @@ add_library(${MOD_LIBRARY_NAME} SHARED
     src/main.cpp
     src/mod/Config.cpp
     src/mod/SkyLyricsMod.cpp
+    src/mod/LyricsFetcher.cpp
     src/mod/LyricsOverlay.cpp
     src/mod/JniMediaSession.cpp
 )

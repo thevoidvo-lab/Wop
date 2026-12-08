@@ -99,7 +99,6 @@ void SkyLyricsMod::onTrackChanged(const char* title, const char* artist, const c
 
     mOverlay->updateProgress(progress_ms, is_playing);
 
-    // Fetch lyrics for new track
     fetchAndUpdateLyrics();
 }
 
@@ -145,8 +144,6 @@ void SkyLyricsMod::fetchAndUpdateLyrics() {
 
     if (!mConfig.enabled) return;
 
-    // Lyrics fetching is a stub for now - no HTTP client in build
-    // Future: integrate LyricsFetcher with HTTP client
     self.getLogger().debug("Lyrics fetch: HTTP client not compiled in this build");
 }
 

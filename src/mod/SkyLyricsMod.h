@@ -9,6 +9,7 @@
 #include <mutex>
 
 #include "mod/Config.h"
+#include "mod/LyricsOverlay.h"
 
 #include <pl/Mod.hpp>
 #include <pl/Config.hpp>
@@ -26,8 +27,7 @@ struct TrackInfo {
     int64_t update_time_ms = 0;
 };
 
-class LyricsOverlay; // forward declaration
-class TcpServer;     // forward declaration
+class LyricsFetcher; // forward declaration
 
 class SkyLyricsMod {
 public:
@@ -61,7 +61,7 @@ private:
     // Components
     std::unique_ptr<pl::config::ConfigFile<ModConfig>> mConfigFile;
     std::unique_ptr<LyricsOverlay> mOverlay;
-    std::unique_ptr<TcpServer> mTcpServer;
+    std::unique_ptr<LyricsFetcher> mFetcher;
 
     // Background thread
     std::thread mWorkerThread;

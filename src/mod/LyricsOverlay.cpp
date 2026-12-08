@@ -30,7 +30,6 @@ bool LyricsOverlay::init(JNIEnv* env) {
     if (render_3d_) {
         LOGI("3D render mode enabled - attempting world-space lyrics");
         LOGW("3D sky rendering is experimental - may not work on all MCBE versions");
-        LOGW("You may need to update hook offsets in LyricsOverlay.cpp for your MCBE version");
     }
 
     return true;
@@ -141,7 +140,6 @@ void LyricsOverlay::onRenderTick(float tick_delta) {
     float dt = std::chrono::duration<float>(now - last_render_time_).count();
     last_render_time_ = now;
 
-    // Smooth scroll
     if (display_config_.scroll_animation) {
         float diff = target_scroll_offset_ - scroll_offset_;
         scroll_offset_ += diff * std::min(1.0f, dt / display_config_.scroll_speed);
