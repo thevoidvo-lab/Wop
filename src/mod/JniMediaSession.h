@@ -44,6 +44,9 @@ private:
     jmethodID mid_get_controller_ = nullptr;
     jmethodID mid_get_metadata_ = nullptr;
     jmethodID mid_get_playback_state_ = nullptr;
+    jmethodID mid_get_string_ = nullptr;
+    jmethodID mid_get_long_ = nullptr;
+    jmethodID mid_get_boolean_ = nullptr;
 
     jobject global_context_ = nullptr;
 

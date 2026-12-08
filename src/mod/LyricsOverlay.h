@@ -15,6 +15,10 @@ struct LyricLine {
     std::string text;
     std::string translation;
     std::string romanized;
+    int y = 0;
+    float height = 0.0f;
+    float alpha = 1.0f;
+    bool is_current = false;
 };
 
 struct TrackInfo {

@@ -9,6 +9,10 @@
 #include <chrono>
 #include <memory>
 
+#include "mod/HttpClient.h"
+#include "mod/LyricsOverlay.h"
+#include "mod/TcpServer.h"
+
 namespace sky_lyrics {
 
 SkyLyricsMod& SkyLyricsMod::instance() {
