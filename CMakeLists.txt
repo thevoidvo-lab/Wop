@@ -1,17 +1,17 @@
 cmake_minimum_required(VERSION 3.22)
 
-project(privatehome LANGUAGES CXX)
+project(sky_lyrics LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 
-set(MOD_ID "privatehome" CACHE STRING "LeviLauncher mod package directory name")
-set(MOD_NAME "PrivateHome" CACHE STRING "LeviLauncher mod display name")
+set(MOD_ID "sky_lyrics" CACHE STRING "LeviLauncher mod package directory name")
+set(MOD_NAME "SkyLyrics" CACHE STRING "LeviLauncher mod display name")
 set(MOD_AUTHOR "YourName" CACHE STRING "LeviLauncher mod author")
 set(MOD_VERSION "0.1.0" CACHE STRING "LeviLauncher mod version")
-set(MOD_LIBRARY_NAME "privatehome" CACHE STRING "Native library name without lib prefix or .so suffix")
+set(MOD_LIBRARY_NAME "sky_lyrics" CACHE STRING "Native library name without lib prefix or .so suffix")
 set(MOD_MINECRAFT_VERSIONS "[]" CACHE STRING "Raw JSON array for manifest minecraft_versions")
 set(MOD_ICON "icon.png" CACHE STRING "Optional package-relative icon path")
 
@@ -119,7 +119,10 @@ endif()
 add_library(${MOD_LIBRARY_NAME} SHARED
     src/main.cpp
     src/mod/Config.cpp
-    src/mod/PrivateHomeMod.cpp
+    src/mod/SkyLyricsMod.cpp
+    src/mod/JniMediaSession.cpp
+    src/mod/LyricsFetcher.cpp
+    src/mod/LyricsOverlay.cpp
 )
 
 set_target_properties(${MOD_LIBRARY_NAME} PROPERTIES
