@@ -68,7 +68,7 @@ if(NOT ANDROID)
     )
 
     target_compile_definitions(levi_config_generator PRIVATE PL_CONFIG_NO_RUNTIME)
-    target_link_libraries(levi_config_generator PRIVATE)
+    target_link_libraries(levi_config_generator PRIVATE nlohmann_json::nlohmann_json Boost::pfr magic_enum::magic_enum)
 
     add_custom_target(levi_generate_config
         COMMAND levi_config_generator "${LEVI_GENERATED_CONFIG_DIR}"
