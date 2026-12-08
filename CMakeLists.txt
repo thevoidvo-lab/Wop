@@ -24,7 +24,31 @@ FetchContent_Declare(
     SOURCE_SUBDIR cmake/preloader-sdk
 )
 
-FetchContent_MakeAvailable(preloader_android)
+FetchContent_Declare(
+    nlohmann_json
+    GIT_REPOSITORY https://github.com/nlohmann/json.git
+    GIT_TAG v3.11.3
+)
+FetchContent_Declare(
+    boost_pfr
+    GIT_REPOSITORY https://github.com/boostorg/pfr.git
+    GIT_TAG boost-1.88.0
+)
+FetchContent_Declare(
+    magic_enum
+    GIT_REPOSITORY https://github.com/Neargye/magic_enum.git
+    GIT_TAG v0.9.7
+)
+FetchContent_Declare(
+    fmt
+    GIT_REPOSITORY https://github.com/fmtlib/fmt.git
+    GIT_TAG 11.2.0
+)
+set(FMT_DOC OFF CACHE BOOL "Disable fmt docs" FORCE)
+set(FMT_TEST OFF CACHE BOOL "Disable fmt tests" FORCE)
+set(FMT_INSTALL OFF CACHE BOOL "Disable fmt install rules" FORCE)
+
+FetchContent_MakeAvailable(preloader_android nlohmann_json boost_pfr magic_enum fmt)
 
 FetchContent_GetProperties(preloader_android)
 set(LEVI_PRELOADER_INCLUDE_DIR "${preloader_android_SOURCE_DIR}/include")
@@ -120,6 +144,10 @@ find_library(log-lib log REQUIRED)
 
 target_link_libraries(${MOD_LIBRARY_NAME} PRIVATE
     ${log-lib}
+    nlohmann_json::nlohmann_json
+    Boost::pfr
+    magic_enum::magic_enum
+    fmt::fmt
 )
 
 if(TARGET preloader)
