@@ -20,7 +20,11 @@ LyricsOverlay::~LyricsOverlay() {
 }
 
 bool LyricsOverlay::init(JNIEnv* env) {
-    jvm_ = env->GetJavaVM();
+    jvm_ = nullptr;
+    if (env->GetJavaVM(&jvm_) != JNI_OK) {
+        jvm_ = nullptr;
+        return false;
+    }
     render_3d_ = display_config_.render_3d;
 
     if (render_3d_) {
