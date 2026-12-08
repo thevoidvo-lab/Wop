@@ -60,7 +60,7 @@ template <> struct pl::config::Schema<sky_lyrics::ModConfig> {
         if (name == "update_interval_ms")
             return {.title = "Update Interval (ms)", .description = "How often to check for track changes.", .minimum = 3000};
         if (name == "paxsenix_api_key")
-            return {.title = "Paxsenix API Key", .description = "Your Paxsenix API key (optional).", .isSecret = true};
+            return {.title = "Paxsenix API Key", .description = "Your Paxsenix API key (optional).", .readOnly = false};
         if (name == "source_priority")
             return {.title = "Lyrics Source Priority", .description = "Comma-separated source order (lrclib,kugou,netease,paxsenix,...)"};
         if (name == "language_pref")
