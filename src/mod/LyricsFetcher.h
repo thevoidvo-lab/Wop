@@ -32,6 +32,15 @@ private:
     LyricsResult fetchFromYouLyPlus(const std::string& artist, const std::string& title);
     LyricsResult fetchFromBetterLyrics(const std::string& artist, const std::string& title);
     LyricsResult fetchFromPaxsenix(const std::string& artist, const std::string& title);
+
+    static std::vector<LyricLine> parseLrcFormat(std::string_view lrc_text);
+    static std::vector<LyricLine> parsePlainText(std::string_view text);
+    static int64_t parseTimestamp(std::string_view ts);
+    static std::string detectLanguage(const std::string& text);
+
+    void reportProgress(std::string_view msg) {
+        if (progress_cb_) progress_cb_(std::string(msg));
+    }
 };
 
 } // namespace sky_lyrics

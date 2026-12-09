@@ -3,20 +3,8 @@
 #include <string>
 #include <vector>
 #include <cstdint>
-#include <chrono>
 
 namespace sky_lyrics {
-
-struct TrackInfo {
-    std::string id;
-    std::string title;
-    std::string artist;
-    std::string album;
-    int64_t duration_ms = 0;
-    int64_t progress_ms = 0;
-    bool is_playing = false;
-    int64_t update_time_ms = 0;
-};
 
 struct LyricLine {
     int64_t timestamp_ms = 0;
@@ -26,6 +14,18 @@ struct LyricLine {
     float height = 0.0f;
     float alpha = 1.0f;
     bool is_current = false;
+};
+
+struct TrackInfo {
+    std::string id;
+    std::string title;
+    std::string artist;
+    std::string album;
+    std::string album_art_url;
+    int64_t duration_ms = 0;
+    int64_t progress_ms = 0;
+    bool is_playing = false;
+    int64_t update_time_ms = 0;
 };
 
 struct LyricsResult {

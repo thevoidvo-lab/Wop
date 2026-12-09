@@ -14,12 +14,14 @@ LyricsFetcher::~LyricsFetcher() = default;
 LyricsResult LyricsFetcher::fetchLyrics(const TrackInfo& track) {
     reportProgress("Fetching lyrics for: " + track.title + " - " + track.artist);
 
+    // Try lrclib first
     auto result = fetchFromLrclib(track.artist, track.title);
     if (result.success && !result.lines.empty()) {
         result.track = track;
         return result;
     }
 
+    // Try other sources
     result = fetchFromSimpMusic(track.artist, track.title);
     if (result.success && !result.lines.empty()) {
         result.track = track;
