@@ -66,6 +66,7 @@ if(NOT ANDROID)
         PRIVATE
             src
             "${LEVI_PRELOADER_INCLUDE_DIR}"
+            "${boost_pfr_SOURCE_DIR}"
             "${boost_pfr_SOURCE_DIR}/include"
     )
 
@@ -131,6 +132,7 @@ target_include_directories(${MOD_LIBRARY_NAME}
     PRIVATE
         src
         "${LEVI_PRELOADER_INCLUDE_DIR}"
+        "${boost_pfr_SOURCE_DIR}"
         "${boost_pfr_SOURCE_DIR}/include"
 )
 
