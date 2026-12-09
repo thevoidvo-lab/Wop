@@ -134,6 +134,9 @@ target_include_directories(${MOD_LIBRARY_NAME}
         "${LEVI_PRELOADER_INCLUDE_DIR}"
         "${boost_pfr_SOURCE_DIR}"
         "${boost_pfr_SOURCE_DIR}/include"
+        "${nlohmann_json_SOURCE_DIR}/include"
+        "${magic_enum_SOURCE_DIR}/include"
+        "${fmt_SOURCE_DIR}/include"
 )
 
 target_compile_options(${MOD_LIBRARY_NAME}
