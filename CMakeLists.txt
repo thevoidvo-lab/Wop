@@ -15,12 +15,43 @@ set(MOD_LIBRARY_NAME "sky_lyrics" CACHE STRING "Native library name without lib 
 set(MOD_MINECRAFT_VERSIONS "[]" CACHE STRING "Raw JSON array for manifest minecraft_versions")
 set(MOD_ICON "icon.png" CACHE STRING "Optional package-relative icon path")
 
+include(FetchContent)
+
+FetchContent_Declare(
+    preloader_android
+    GIT_REPOSITORY https://github.com/LiteLDev/preloader-android.git
+    GIT_TAG 0.2.2
+    SOURCE_SUBDIR cmake/preloader-sdk
+)
+
+FetchContent_Declare(
+    nlohmann_json
+    GIT_REPOSITORY https://github.com/nlohmann/json.git
+    GIT_TAG v3.11.3
+)
+FetchContent_Declare(
+    boost_pfr
+    GIT_REPOSITORY https://github.com/boostorg/pfr.git
+    GIT_TAG boost-1.88.0
+)
+FetchContent_Declare(
+    magic_enum
+    GIT_REPOSITORY https://github.com/Neargye/magic_enum.git
+    GIT_TAG v0.9.7
+)
+FetchContent_Declare(
+    fmt
+    GIT_REPOSITORY https://github.com/fmtlib/fmt.git
+    GIT_TAG 11.2.0
+)
+set(FMT_DOC OFF CACHE BOOL "Disable fmt docs" FORCE)
+set(FMT_TEST OFF CACHE BOOL "Disable fmt tests" FORCE)
+set(FMT_INSTALL OFF CACHE BOOL "Disable fmt install rules" FORCE)
+
 FetchContent_MakeAvailable(preloader_android nlohmann_json boost_pfr magic_enum fmt)
 
 FetchContent_GetProperties(preloader_android)
 set(LEVI_PRELOADER_INCLUDE_DIR "${preloader_android_SOURCE_DIR}/include")
-
-# Boost.PFR is header-only; add include dir directly
 set(BOOST_PFR_INCLUDE_DIR "${boost_pfr_SOURCE_DIR}/include")
 
 if(NOT ANDROID)
@@ -39,7 +70,7 @@ if(NOT ANDROID)
     )
 
     target_compile_definitions(levi_config_generator PRIVATE PL_CONFIG_NO_RUNTIME)
-    target_link_libraries(levi_config_generator PRIVATE nlohmann_json::nlohmann_json magic_enum::magic_enum)
+    target_link_libraries(levi_config_generator PRIVATE nlohmann_json::nlohmann_json Boost::pfr magic_enum::magic_enum)
 
     add_custom_target(levi_generate_config
         COMMAND levi_config_generator "${LEVI_GENERATED_CONFIG_DIR}"
@@ -118,6 +149,7 @@ find_library(log-lib log REQUIRED)
 target_link_libraries(${MOD_LIBRARY_NAME} PRIVATE
     ${log-lib}
     nlohmann_json::nlohmann_json
+    Boost::pfr
     magic_enum::magic_enum
     fmt::fmt
 )
